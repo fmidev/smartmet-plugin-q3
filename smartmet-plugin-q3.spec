@@ -32,7 +32,7 @@ BuildRequires: libjpeg-turbo-devel >= 1.2.90
 BuildRequires: cairo-devel
 BuildRequires: smartmet-library-macgyver-devel >= 26.10.16
 BuildRequires: smartmet-library-trax-devel >= 26.10.16
-BuildRequires: smartmet-library-spine-devel >= 26.10.16
+BuildRequires: smartmet-library-spine-devel >= 26.11.11
 Requires: proj97 >= 9.5.1
 Requires: luajit >= 2.1.0
 Requires: bzip2-libs >= 1.0.6
@@ -41,15 +41,15 @@ Requires: libjpeg-turbo >= 1.2.90
 Requires: cairo
 Requires: smartmet-library-newbase >= 26.10.17
 Requires: smartmet-library-trax >= 26.10.17
-Requires: smartmet-library-spine >= 26.10.17
+Requires: smartmet-library-spine >= 26.11.11
 Requires: smartmet-server >= 26.10.17
 Obsoletes: fmi-q3-lib
 Obsoletes: fmi-q3-config
 Obsoletes: fmi-q3-brainstorm
 
 #TestRequires: smartmet-server >= 26.10.17
-#TestRequires: smartmet-library-spine >= 26.10.17
-#TestRequires: smartmet-library-spine-plugin-test >= 26.10.16
+#TestRequires: smartmet-library-spine >= 26.11.11
+#TestRequires: smartmet-library-spine-plugin-test >= 26.11.11
 #TestRequires: smartmet-library-trax >= 26.10.17
 #TestRequires: smartmet-library-macgyver >= 26.10.17
 #TestRequires: smartmet-library-newbase >= 26.10.17
