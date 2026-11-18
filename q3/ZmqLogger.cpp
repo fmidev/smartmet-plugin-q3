@@ -108,11 +108,8 @@ void ZmqLogger::log(enum category cat, const char *file, unsigned line,
   size_t len = strlen(cs) + 1 + s_len + tmp.length(); // "<cs> <s> [<id>]"
   zmq::message msg(len + 1);                          // terminating zero
 
-  char *p = msg.data();
-  strcpy(p, cs);
-  strcat(p, " ");
-  strcat(p, s);
-  strcat(p, tmp.c_str());
+  string text = string(cs) + " " + string(s, s_len) + tmp; // length is 'len'
+  memcpy(msg.data(), text.c_str(), len + 1);
 
   opaque->socket.send(msg);
 #endif

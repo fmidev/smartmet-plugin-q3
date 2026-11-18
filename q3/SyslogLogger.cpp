@@ -142,17 +142,14 @@ void SyslogLogger::log(enum category cat, const char *file, unsigned line,
   // LONG, i.e. from user script 'DUMP()')
   //
   string tmp = string_fmt("[%lld]\n", (long long)id);
-  size_t len = msg_len + 1 + tmp.length();
 
-  std::vector<char> buf(len + 1);
+  string buf(msg, msg_len);
+  buf += ' ';
+  buf += tmp;
   {
-    memcpy(buf.data(), msg, msg_len);
-    buf[msg_len] = ' ';
-    strcpy(buf.data() + msg_len + 1, tmp.c_str()); // adds the terminating '\0'
-
     // The message is passed as an argument, never as the format: it may
     // contain '%' (e.g. string.gsub(s,"^%s*(.-)%s*$", "%1") in a user script).
     //
-    syslog(prio, "%s", buf.data()); // atomic
+    syslog(prio, "%s", buf.c_str()); // atomic
   }
 }

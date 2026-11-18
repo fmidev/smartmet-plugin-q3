@@ -134,22 +134,17 @@ Logger *logger_parse(const char *conf)
     return new StderrLogger();
   }
 
-  // Syslog (always available in Linux)
+  // "syslog <facility>" (always available in Linux) or "zmq <x.x.x.x:port>"
   {
-    char facility[BUFSIZE];
-    int rc = sscanf(conf, "syslog %s", facility);
-    if (rc == 1)
+    std::istringstream in(conf);
+    std::string type;
+    std::string arg;
+    if (in >> type >> arg)
     {
-      return new SyslogLogger(facility);
-    }
-  }
-
-  {
-    char addr[BUFSIZE];  // "x.x.x.x:port"
-    int rc = sscanf(conf, "zmq %s", addr);
-    if (rc == 1)
-    {
-      return new ZmqLogger(addr);
+      if (type == "syslog")
+        return new SyslogLogger(arg.c_str());
+      if (type == "zmq")
+        return new ZmqLogger(arg.c_str());
     }
   }
 
@@ -385,7 +380,11 @@ string read_config(const char *fn)
     //
     char *p = strchr(line, '#');
     if (p)
-      strcpy(p, "\n");  // remove tail comments
+    {
+      // remove tail comments: '#' and the terminating zero give room for the two characters
+      p[0] = '\n';
+      p[1] = '\0';
+    }
 
     // Find if the line begins with any key we use:
     //

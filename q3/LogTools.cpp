@@ -336,14 +336,10 @@ void StderrLogger::log(enum category cat, const char *file, unsigned line,
   //      'string_fmt()' would truncate.
   //
   string head = string_fmt("%s [%s %d] ", ansi, file, line);
-  size_t head_len = head.length();
 
-  std::vector<char> buf(head_len + msg_len + 2); // '\n' and terminating '\0'
-  {
-    strcpy(buf.data(), head.c_str());
-    strcpy(buf.data() + head_len, msg); // potentially long (as said)
-    strcpy(buf.data() + head_len + msg_len, "\n");
+  string buf = head;
+  buf.append(msg, msg_len); // potentially long (as said)
+  buf += '\n';
 
-    cerr << buf.data(); // atomic, instant flush
-  }
+  cerr << buf; // atomic, instant flush
 }
