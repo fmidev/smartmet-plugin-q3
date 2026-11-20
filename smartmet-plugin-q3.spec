@@ -2,7 +2,7 @@
 %define SPECNAME smartmet-plugin-%{DIRNAME}
 Summary: SmartMet q3 plugin
 Name: %{SPECNAME}
-Version: 26.11.13
+Version: 26.11.18
 Release: 1%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
@@ -61,6 +61,7 @@ Obsoletes: fmi-q3-brainstorm
 #TestRequires: luajit >= 2.1.0
 #TestRequires: proj97 >= 9.7.0
 #TestRequires: smartmet-utils-devel
+#TestRequires: smartmet-library-regression
 
 %description
 SmartMet q3 plugin
@@ -92,6 +93,14 @@ rm -rf %{buildroot}
 %config(noreplace) %{_sysconfdir}/smartmet/plugins/q3plugin.conf
 
 %changelog
+* Wed Nov 18 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.11.18-1.fmi
+- Fixed all requests failing with "out of memory" on RHEL8: its LuaJIT does not support custom allocators, memory_limit_mb is then enforced from the instruction count hook
+- Tests accept rendered images which differ only in PNG encoding
+- Scripts with a time or memory limit are run in the LuaJIT interpreter so that the limits are checked in loops too
+- Functions called with arguments of a wrong type report an error; scripts see only the type name of the metatable of a data object
+- Fixed a crash when a cairo matrix was released, the class had the same name as the data matrix class. The cairo matrix methods scale, rotate, invert, multiply, transform_distance and transform_point now work
+- Fixed a crash after a failed construction of a data object, for example with an unknown projection
+
 * Fri Nov 13 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.11.13-1.fmi
 - Include cleanup: files include what they use, unnecessary includes removed. No functional changes
 
