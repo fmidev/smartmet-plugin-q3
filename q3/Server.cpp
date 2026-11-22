@@ -714,7 +714,9 @@ int Q3Server::query(const map<string, string> &key_val,
     //
     Fmi::check_cancelled();
 
-    err = lua_tostring(L, -1);
+    // The error value is not necessarily a string: error() and error({}) have none
+    const char* msg = lua_tostring(L, -1);
+    err = (msg != nullptr ? msg : "Lua error without a message");
   }
   else
   {
