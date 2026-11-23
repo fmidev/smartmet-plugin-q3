@@ -18,59 +18,31 @@ using namespace std;
 
 /*---=== Lua reader ===---
  *
- * A Lua chunk reader that converts URL encodings on the fly.
+ * A Lua chunk reader that gives the code as one block. The code is not URL
+ * decoded here: the server has already decoded the query parameters, and a
+ * second decoding would change the '%' and '+' operators of the script.
  */
 struct my_reader_st {
   const char *p;
-  char buf = 0; // used for storage of decoded characters
+  size_t size;
 
-  my_reader_st(const char *code) : p(code) {}
+  my_reader_st(const string &code) : p(code.data()), size(code.size()) {}
 };
 
 namespace
 {
-int HEX_TO_INT(char c) {
-  // Trusting ASCII order (digits before letters)
-  //
-  return (c <= '9') ? (c - '0') : (toupper(c) - 'A' + 10);
-}
-
 const char *my_reader(lua_State * /*L*/, void *st_v, size_t *size) {
   struct my_reader_st &st = *(struct my_reader_st *)st_v;
 
   const char *start = st.p;
-  if ((!start) || (!*start)) {
+  if ((!start) || st.size == 0) {
     *size = 0;
     return nullptr; // done
   }
 
-  // '%NN' is "any non alphanumeric character"
-  // '+' is space (same as '%20')
-  //
-  // Note: We expect encoding to be valid. If '%' is not followed by two
-  //      numbers, the text goes through unchanged. This will probably
-  //      cause an error in the script; anyways it should not happen in
-  //      practise.
-  //
-  if (*start == '+') { // so often, it's best to check it first
-    st.p++;
-    *size = 1;
-    return " ";
-  }
-
-  if (*start == '%' && isxdigit(start[1]) && isxdigit(start[2])) {
-    // '%nn'
-    //
-    st.buf = (HEX_TO_INT(start[1]) << 4) | HEX_TO_INT(start[2]);
-    st.p += 3;
-    *size = 1;
-    return &st.buf;
-  }
-
-  for (bool more = true; more; more = (*st.p) && (*st.p != ' ') && (*st.p != '%')) {
-    st.p++;
-  }
-  *size = st.p - start;
+  *size = st.size;
+  st.p += st.size;
+  st.size = 0;
   return start;
 }
 
@@ -171,11 +143,9 @@ int RequestResponse::compile_code(lua_State *L, const char * /*block_name*/) {
   // SECURITY: never accept precompiled bytecode from the client. LuaJIT does
   // not verify bytecode, so a crafted chunk is a memory corruption primitive
   // that bypasses the whole sandbox. 'lua_load()' accepts both text and binary
-  // chunks; 'lua_loadx()' with mode "t" accepts text only. The URL decoding
-  // done by 'my_reader' can produce any byte (including ESC), so the mode
-  // restriction must be applied here and not by inspecting 'code'.
+  // chunks; 'lua_loadx()' with mode "t" accepts text only.
   //
-  struct my_reader_st my_st(code.c_str());
+  struct my_reader_st my_st(code);
 
   return lua_loadx(L, my_reader, (void *)&my_st, "=code", "t");
 }
