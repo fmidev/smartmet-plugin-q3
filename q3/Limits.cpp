@@ -11,8 +11,10 @@ int64_t max_image_pixels = 25000000;
 int64_t max_grid_cells = 25000000;
 
 void check_image_size(lua_State *L, double w, double h) {
-  // Negated comparisons so that NaN is rejected too
-  if (!(w > 0) || !(h > 0))
+  // Negated comparisons so that NaN is rejected too. The size is truncated to
+  // integers: a size below one would create an image without pixels, which
+  // cannot be written as PNG.
+  if (!(w >= 1) || !(h >= 1))
     luaL_error(L, "Invalid surface size %f x %f", w, h);
 
   if (max_image_pixels > 0 &&
