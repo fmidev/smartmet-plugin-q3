@@ -197,7 +197,14 @@ unsigned /*key*/ LuaNew_base::keep_alive(lua_State *L, int index_this,
   L_GROW(3);
 
   lua_getfenv(L, index_this_abs);
-  if (lua_isnil(L, -1)) {
+
+  // A userdata without an environment table of its own has the environment of
+  // the C function that created it, which is the globals table (never nil).
+  // The references must not be written there.
+  //
+  if (lua_isnil(L, -1) ||
+      (lua_isuserdata(L, index_this_abs) && lua_rawequal(L, -1, LUA_GLOBALSINDEX))) {
+    lua_pop(L, 1);
     lua_newtable(L);
     lua_pushvalue(L, -1); // 2nd ref
     lua_setfenv(L, index_this_abs);
