@@ -140,6 +140,12 @@ void RequestResponse::set_output(unsigned resp_code, const char *mime,
   if (!jsonp_wrap) {
     append(s, bytes);
   } else {
+    // Text output always ends with a newline, which is not part of the value
+    //
+    if (bytes > 0 && s[bytes - 1] == '\n') {
+      bytes--;
+    }
+
 // Note: Upper levels should have made sure JSONP does not get newlines.
 //
 #if 1
