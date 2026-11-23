@@ -1162,16 +1162,18 @@ function areamask( ... )
         local opt= type.table(maybe_opt) and (#maybe_opt==0) and maybe_opt  -- table or false
     
         proto( "Matrix|VectorMatrix, "..
-                (opt and "{ invert=true }" or "")..
+                (opt and "{ invert=true }, " or "")..
                 "{latlon,...}, ...", ... )
 
         local m_source= select(1,...)
         local skip= opt and 2 or 1
         
-        local proj= m_source.projection or rawget(_G,"projection") or error( "No projection", 2 )
-        local invert= opt and opt.invert
+        local proj= m_source.projection
+        if proj=="" then proj= nil end     -- a matrix without projection info
+        proj= proj or rawget(_G,"projection") or error( "No projection", 2 )
+        local invert= opt and opt.invert or nil    -- 'false' would not pass the proto check
 
-        local mask= areamask( proj, m.size, { value=0.0, invert=invert }, select(skip+1,...) )
+        local mask= areamask( proj, m_source.size, { value=0.0, invert=invert }, select(skip+1,...) )
             --
             -- edge and area to keep has 0, area to leave out has 'nan'
 
