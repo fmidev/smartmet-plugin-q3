@@ -213,7 +213,8 @@ JustOnce_SSE::JustOnce_SSE() {
 /*
  * Absolute of a matrix
  *
- * There is no 'abs' in SSE but we can do 'sqrt(x*x)'
+ * There is no 'abs' in SSE: clear the sign bit ('sqrt(x*x)' overflows to
+ * infinity for large values and underflows to zero for small ones)
  */
 void SSE_abs(MemMatrix &c, const Matrix &a, MatrixPos::offset_t &i,
              MatrixPos::offset_t n) {
@@ -224,20 +225,21 @@ void SSE_abs(MemMatrix &c, const Matrix &a, MatrixPos::offset_t &i,
 
     auto *vc = (__m128 *)c_data;
     const auto *va = (const __m128 *)a_data;
+    const __m128 sign = _mm_set1_ps(-0.0F); // only the sign bit set
 
     while (i + (16 - 1) < n) { // bulk handled here
-      *(vc++) = _mm_sqrt_ps(_mm_mul_ps(*va, *va));
+      *(vc++) = _mm_andnot_ps(sign, *va);
       ++va;
-      *(vc++) = _mm_sqrt_ps(_mm_mul_ps(*va, *va));
+      *(vc++) = _mm_andnot_ps(sign, *va);
       ++va;
-      *(vc++) = _mm_sqrt_ps(_mm_mul_ps(*va, *va));
+      *(vc++) = _mm_andnot_ps(sign, *va);
       ++va;
-      *(vc++) = _mm_sqrt_ps(_mm_mul_ps(*va, *va));
+      *(vc++) = _mm_andnot_ps(sign, *va);
       ++va;
       i += 16;
     }
     while (i + (4 - 1) < n) { // last 4..15 values (just an optimization)
-      *(vc++) = _mm_sqrt_ps(_mm_mul_ps(*va, *va));
+      *(vc++) = _mm_andnot_ps(sign, *va);
       ++va;
       i += 4;
     }
