@@ -47,6 +47,10 @@ void VectorBind::setup(lua_State *L) {
   lua_pushcfunction(L, add);
   lua_settable(L, -3);
 
+  lua_pushliteral(L, "__sub");
+  lua_pushcfunction(L, sub);
+  lua_settable(L, -3);
+
   lua_pushliteral(L, "__mul");
   lua_pushcfunction(L, mul);
   lua_settable(L, -3);
