@@ -397,6 +397,10 @@ void find_limits(const ContourMatrix<float> &data, float step,
   float min = NAN, max = NAN;
 
 #ifdef USE_NFMIDATAMATRIX_FOR_CONTOURS
+  // drawcontours() creates the info without data
+  if (data.NX() == 0 || data.NY() == 0)
+    throw runtime_error("Bad contour spec: automatic limits (32700) need the data");
+
   min = max = data[0][0];
   for (unsigned int x = 0; x < data.NX(); x++)
     for (unsigned int y = 0; y < data.NY(); y++) {
