@@ -1,0 +1,1 @@
+GET /q3?code=local%20g%3Dgauss%280%2C1%29%20local%20p%3Dg.prob%280%2F0%29%20local%20m%3Dmatrix%28xy%282%2C1%29%2C0%29%20m%5Bxy%281%2C0%29%5D%3D0%2F0%20local%20pm%3Dg.prob%28m%29%20return%20isnan%28p%29%2C%20pm%5Bxy%280%2C0%29%5D%2C%20isnan%28pm%5Bxy%281%2C0%29%5D%29 HTTP/1.0

@@ -212,6 +212,9 @@ do
     -- Returns the probability of values being < 'x' based on a normal Gauss distribution.
     --
     local function normal_cdf( x )
+        if x~=x then
+            return x    -- nan (missing value) stays missing
+        end
         if x<0 then
             return 1-normal_cdf(-x)     -- distribution is symmetric
         end
