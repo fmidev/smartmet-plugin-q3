@@ -259,7 +259,7 @@ do
         if xy_now==0 then
             return (-3)*m[pos] + 4*m[pos+step] - m[pos+2*step]
         elseif xy_now==xy_last then
-            return 3*m[pos] - 4*m[pos+step] + m[pos+2*step]
+            return 3*m[pos] - 4*m[pos-step] + m[pos-2*step]
         else
             return m[pos+step] - m[pos-step]
         end

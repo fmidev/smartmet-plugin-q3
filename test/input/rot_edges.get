@@ -1,0 +1,1 @@
+GET /q3?code=local%20v%3Dmatrix%28xy%284%2C4%29%2Cvector_xy%280%2C0%29%29%20return%20%22%5B%22..tostring%28v.projection%29..%22%5D%22%2C%20tostring%28projection%29&projection=stereographic%2C20%2C90%2C60%3A6%2C51.3%2C49%2C70.2 HTTP/1.0
