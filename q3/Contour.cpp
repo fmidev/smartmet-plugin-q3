@@ -1604,7 +1604,7 @@ int Contour::drawcontours(lua_State *L) {
   } catch (const exception &ex) {
     // Invalid contour descriptor
 
-    luaL_error(L, ex.what());
+    luaL_error(L, "%s", ex.what());
   }
 
   return 0;
