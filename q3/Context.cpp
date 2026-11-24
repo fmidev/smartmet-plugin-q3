@@ -1720,7 +1720,7 @@ int Context::set_font_matrix(lua_State *L) {
   Context &my = Context::instance_notnull(L, lua_upvalueindex(1));
   CairoMatrix &mat = CairoMatrix::instance_notnull(L, 1);
 
-  cairo_set_matrix(my, mat);
+  cairo_set_font_matrix(my, mat);
   status_check_ok(L, cairo_status(my));
 
   lua_pushvalue(L, lua_upvalueindex(1)); // chain
@@ -1734,7 +1734,7 @@ int Context::get_font_matrix(lua_State *L) {
   proto(L, "");
   Context &my = Context::instance_notnull(L, lua_upvalueindex(1));
 
-  cairo_get_matrix(my, *new (L) CairoMatrix()); // pushes matrix
+  cairo_get_font_matrix(my, *new (L) CairoMatrix()); // pushes matrix
   status_check_ok(L, cairo_status(my));
   return 1;
 }

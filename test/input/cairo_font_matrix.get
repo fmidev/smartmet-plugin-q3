@@ -1,0 +1,1 @@
+GET /q3?code=require%20%27newcairo%27%20local%20cs%2Ccr%3Dnewcairo.surface%2810%2C10%29%20cr.set_font_size%2820%29%20local%20a%3Dcr.get_font_matrix%28%29.xx%20local%20m%3Dcr.get_font_matrix%28%29%20cr.set_font_size%285%29%20cr.set_font_matrix%28m%29%20return%20a%2C%20cr.get_font_matrix%28%29.xx%2C%20cr.get_matrix%28%29.xx HTTP/1.0
