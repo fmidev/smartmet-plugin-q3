@@ -2198,6 +2198,11 @@ SQD_Data::push_NativeCross(lua_State *L, const std::vector<JDay> &vtVec,
 
       nm = time_cross_section_values(fi, cl, locs, validTimes);
     } else if (!flightRoute) {
+      // A route has one location per time (or one location for all times)
+      if ((!cross) && (nLocs != 1) && (nLocs != nTimes))
+        throw E_LOG_USAGE0("A route cross section must have an equal number "
+                           "of locations and times");
+
       nm = cross_section_values(fi, cl, vtVec, locs, cross, nTimes);
     } else {
       nm = flight_route_values(fi, cl, vtVec, locs, nTimes, nLevels);
