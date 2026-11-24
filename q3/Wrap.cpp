@@ -11,6 +11,7 @@
 #include "RequestResponse.hpp"
 // L_ASSERT etc.
 
+#include <macgyver/Cancellation.h>
 #include <map>
 #include <sstream>
 #include <string>
@@ -251,9 +252,29 @@ void LuaWrapper::destroy() {
  *
  *   registry[my_hook] = ms_uint   End limit for allowed execution (if any)
  *   registry[REGISTRY_KEY_MEMLIMIT] = kilobytes   Memory limit (if any)
+ *
+ * Also stops the script once the HTTP request has been cancelled. The C++
+ * exception of the cancellation must not pass through the Lua frames, so it
+ * is turned into a Lua error; 'Q3Server::query()' then reports the request
+ * as cancelled.
  */
 void LuaWrapper::my_hook(lua_State *L, lua_Debug *ar) {
   (void)ar; // debugging information not needed
+
+  // Check the cancellation every 20th call, i.e. every 10000 instructions
+  //
+  static thread_local unsigned hook_calls = 0;
+  if ((++hook_calls % 20) == 0) {
+    bool cancelled = false;
+    try {
+      Fmi::check_cancelled(); // marks the request interrupted when it throws
+    } catch (...) {
+      cancelled = true;
+    }
+    if (cancelled) {
+      luaL_error(L, "Request cancelled");
+    }
+  }
 
   L_GROW(1);
 
@@ -329,9 +350,13 @@ int LuaWrapper::run(int args, RequestResponse &rr, double secs, int decimals
     lua_settable(L, LUA_REGISTRYINDEX);
   }
 
-  // Set up killtime hook if required
+  // Set up killtime hook if required. The hook also stops the script once the
+  // request is cancelled, which is possible if the request has a token.
   //
-  if (secs > 0.0 || hook_memlimit) {
+  const bool hook_limits = (secs > 0.0 || hook_memlimit);
+  const bool hook_cancel = static_cast<bool>(Fmi::current_cancellation_token());
+
+  if (hook_limits || hook_cancel) {
     double run_until_ms =
         (secs > 0.0 ? ((double)now_ms()) + secs * 1000 : 0.0);
 
@@ -364,7 +389,12 @@ int LuaWrapper::run(int args, RequestResponse &rr, double secs, int decimals
     // loop would never be interrupted. Run limited scripts in the
     // interpreter; the heavy lifting is done in C++ anyway.
     //
-    luaJIT_setmode(L, 0, LUAJIT_MODE_ENGINE | LUAJIT_MODE_OFF);
+    // A hook set only for the cancellation does not turn the JIT off, the
+    // cancellation is then noticed only in interpreted code.
+    //
+    if (hook_limits) {
+      luaJIT_setmode(L, 0, LUAJIT_MODE_ENGINE | LUAJIT_MODE_OFF);
+    }
 
     lua_sethook(L, my_hook, LUA_MASKCOUNT, 500);
   }
