@@ -487,7 +487,7 @@ function contourcollector()
 				-- Note: Min/max value indicator (32700) is passed on as is when filling and step is zero (range values not rounded to step).
 				--		 Step must be nonzero when contouring, and min/max value indicator is replaced by rounded data min/max value
 				--
-                local step=tonumber(steps) lo=tonumber(los) hi=tonumber(his)
+                local step,lo,hi= tonumber(steps),tonumber(los),tonumber(his)
 
                 if (((lo==32700) or (hi==32700)) and step>0.0) then
                     local lom,him= _findlimits( m, step, lo, hi )
@@ -741,7 +741,7 @@ function contourcollector()
     -- q3/q2 contour smoothening (alternative to tron smoothening)
     --
 	local function q3q2smoothening(q3smoothening,smooth_factor,...)
-		ct= {}
+		local ct= {}
 		ct[#ct+1]= select(1,...)
 		ct[#ct+1]= select(2,...)
 
