@@ -389,6 +389,21 @@ ContourInfo_Fill::FillParams::FillParams(const string &fill_color_s)
 namespace
 {
 /*
+ * The largest number of levels or ranges in one descriptor. The count comes
+ * from the script and the levels are allocated before anything is drawn, so it
+ * needs a limit; this is far more than the number of contours that can be told
+ * apart in any image.
+ */
+const int max_level_count = 100000;
+
+void check_level_count(double count, const string &conf) {
+  if (count < 0 || count > max_level_count) {
+    LOG_USAGE("Bad contour spec (too many levels): %s", conf.c_str());
+    throw runtime_error("Bad contour spec (too many levels): " + conf);
+  }
+}
+
+/*
  * Find min/max levels based on 'data', aligned at 'step'
  */
 void find_limits(const ContourMatrix<float> &data, float step,
@@ -479,6 +494,12 @@ ContourInfo_Line::create(const string &conf, const ContourMatrix<float> &data) {
       throw runtime_error("Bad step: 0");
     }
 
+    // The level loop below never ends for a negative step
+    if (step < 0.0) {
+      LOG_USAGE("Bad step (negative): %s", conf.c_str());
+      throw runtime_error("Bad step (negative): " + conf);
+    }
+
     // 32700 is a special value for "no limit" = use -inf/+inf
     //
     if ((lo == 32700) || (hi == 32700)) {
@@ -491,6 +512,8 @@ ContourInfo_Line::create(const string &conf, const ContourMatrix<float> &data) {
       throw runtime_error("Bad contour spec (hi<lo): " + conf);
     }
 
+    check_level_count((static_cast<double>(hi) - lo) / step, conf);
+
     for (int nv = 0; lo + nv * step <= hi; nv++)
     {
       const float v = lo + nv * step;
@@ -501,6 +524,7 @@ ContourInfo_Line::create(const string &conf, const ContourMatrix<float> &data) {
   } else if (type == 2) {
     int count = 0;
     ss >> count;
+    check_level_count(count, conf);
     levels.resize(count);
     for (int i = 0; i < count; i++)
       ss >> levels[i];
@@ -701,6 +725,7 @@ ContourInfo_Fill::create(const string &conf, const ContourMatrix<float> & /*data
     //
     int count = 0;
     ss >> count;
+    check_level_count(count, conf);
     for (int i = 0; i < count; i++) {
       float a = NAN;
       float b = NAN;

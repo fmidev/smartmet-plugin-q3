@@ -1,0 +1,1 @@
+[ "Bad step (negative): 1 -1 0 0 10", "Bad contour spec (too many levels): 1 0.000001 0 0 1000000", "Bad contour spec (too many levels): 2 1500000000", "Bad contour spec (too many levels): 4 1500000000", "Bad contour spec (too many levels): 2 -1", "ok", "ok" ]
