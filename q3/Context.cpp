@@ -188,8 +188,8 @@ void parse_rgba(lua_State *L, int index, double &r, double &g, double &b,
       b = ((rgb >> 0) & 0xff) / 255.0;
 
     } else if (endp - s == 3) { // i.e. "abc"
-      unsigned rr = (rgb >> 16) & 0x0f;
-      unsigned gg = (rgb >> 8) & 0x0f;
+      unsigned rr = (rgb >> 8) & 0x0f;
+      unsigned gg = (rgb >> 4) & 0x0f;
       unsigned bb = (rgb >> 0) & 0x0f;
 
       r = (rr | (rr << 4)) / 255.0;
