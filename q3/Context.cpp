@@ -1167,7 +1167,7 @@ int Context::rotate(lua_State *L) {
  * cr= cr.transform( matrix )
  */
 int Context::transform(lua_State *L) {
-  proto(L, "matrix");
+  proto(L, "CairoMatrix");
   Context &my = Context::instance_notnull(L, lua_upvalueindex(1));
   CairoMatrix &matrix = CairoMatrix::instance_notnull(L, 1);
 
@@ -1182,7 +1182,7 @@ int Context::transform(lua_State *L) {
  * cr= cr.set_matrix( matrix )
  */
 int Context::set_matrix(lua_State *L) {
-  proto(L, "matrix");
+  proto(L, "CairoMatrix");
   Context &my = Context::instance_notnull(L, lua_upvalueindex(1));
   CairoMatrix &matrix = CairoMatrix::instance_notnull(L, 1);
 
@@ -1317,7 +1317,7 @@ int Context::copy_path_flat(lua_State *L) {
  * cr= cr.append_path( path )
  */
 int Context::append_path(lua_State *L) {
-  proto(L, "path");
+  proto(L, "CairoPath");
   Context &my = Context::instance_notnull(L, lua_upvalueindex(1));
   Path &path = Path::instance_notnull(L, 1);
 
@@ -1716,7 +1716,7 @@ int Context::set_font_size(lua_State *L) {
  * cr= cr.set_font_matrix( matrix )
  */
 int Context::set_font_matrix(lua_State *L) {
-  proto(L, "matrix");
+  proto(L, "CairoMatrix");
   Context &my = Context::instance_notnull(L, lua_upvalueindex(1));
   CairoMatrix &mat = CairoMatrix::instance_notnull(L, 1);
 
@@ -1871,7 +1871,7 @@ int Context::get_font_face(lua_State *L) {
  * cr= cr.set_scaled_face( scaled_font )
  */
 int Context::set_scaled_font(lua_State *L) {
-  proto(L, "scaled_font");
+  proto(L, "CairoScaledFont");
   Context &my = Context::instance_notnull(L, lua_upvalueindex(1));
   ScaledFont &font = ScaledFont::instance_notnull(L, 1);
 

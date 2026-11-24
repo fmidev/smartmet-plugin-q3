@@ -487,6 +487,22 @@ int is_font(lua_State *L) {
   lua_pushboolean(L, FontFace::instance(L, 1) != nullptr);
   return 1;
 }
+
+/*
+ * bool= is_path( any )
+ */
+int is_path(lua_State *L) {
+  lua_pushboolean(L, Path::instance(L, 1) != nullptr);
+  return 1;
+}
+
+/*
+ * bool= is_scaled_font( any )
+ */
+int is_scaled_font(lua_State *L) {
+  lua_pushboolean(L, ScaledFont::instance(L, 1) != nullptr);
+  return 1;
+}
 }  // namespace
 
 /*---=== Initialization ===---*/
@@ -626,7 +642,9 @@ extern "C" int WIN32_DLLEXPORT luaopen_newcairo(lua_State *L) {
         .set("CairoContext", is_context)
         .set("CairoPattern", is_pattern)
         .set("CairoMatrix", is_matrix)
-        .set("CairoFont", is_font);
+        .set("CairoFont", is_font)
+        .set("CairoPath", is_path)
+        .set("CairoScaledFont", is_scaled_font);
   }
   L_END(0)
 
