@@ -488,8 +488,10 @@ string JDay::toString() const {
   unsigned dd = 0;
   gregorian(&yyyy, &mm, &dd);
 
-  char buf[20]; // enough for 'YYYYMMDDHHMMSS'
-  sprintf(buf, "%04u%02u%02u%02u%02u%02u", yyyy, mm, dd, hour(), min(), sec());
+  // 'YYYYMMDDHHMMSS' for normal dates, but a date before the year 0 gives six
+  // ten digit numbers (negative values read as unsigned)
+  char buf[64];
+  snprintf(buf, sizeof(buf), "%04u%02u%02u%02u%02u%02u", yyyy, mm, dd, hour(), min(), sec());
   return string(buf);
 }
 
