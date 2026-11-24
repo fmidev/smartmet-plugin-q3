@@ -1,0 +1,1 @@
+GET /q3?code=require%20%27newcairo%27%20local%20cs%2Ccr%3Dnewcairo.surface%2810%2C10%29%20cr.set_tolerance%280.5%29%20return%20cr.info.tolerance HTTP/1.0

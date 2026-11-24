@@ -838,7 +838,7 @@ int Context::set_tolerance(lua_State *L) {
   proto(L, "number");
   Context &my = Context::instance_notnull(L, lua_upvalueindex(1));
 
-  cairo_set_tolerance(my, lua_tonumber(L, 2));
+  cairo_set_tolerance(my, lua_tonumber(L, 1));
   status_check_ok(L, cairo_status(my));
 
   lua_pushvalue(L, lua_upvalueindex(1)); // chain
