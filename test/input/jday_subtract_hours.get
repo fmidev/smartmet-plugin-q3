@@ -1,0 +1,1 @@
+GET /q3?code=local%20t%3Djday%28%2220130318060000%22%29%20return%20tostring%28t-0.5%29%2C%20tostring%28t%2B%28-0.5%29%29%2C%20tostring%28t-1.5%29%2C%20tostring%28t-2%29 HTTP/1.0

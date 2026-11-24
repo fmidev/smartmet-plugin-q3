@@ -216,7 +216,7 @@ int JDayBind::sub(lua_State *L) {
       return 1;
 
     } if (lua_isnumber(L, 2)) {
-      new (L) JDay(a->sub_hours(lua_tointeger(L, 2)));
+      new (L) JDay(a->sub_hours(lua_tonumber(L, 2)));
       return 1;
     }
   }
