@@ -156,7 +156,7 @@ int LatLonBind::index(lua_State *L) {
  */
 int LatLonBind::eq(lua_State *L) {
   const LatLon &a = LatLon::instance_notnull(L, 1);
-  const LatLon &b = LatLon::instance_notnull(L, 1);
+  const LatLon &b = LatLon::instance_notnull(L, 2);
 
   lua_pushboolean(L, a == b);
   return 1;
