@@ -416,6 +416,8 @@ int LatLonList::_areamask(lua_State *L) {
       gs, 0.0F, NA_Param::UNIT_UNKNOWN_ /*no interpolation*/, proj);
 
   Projection pr(proj);
+  if (!pr)
+    luaL_error(L, "No projection"); // an empty projection string
 
   double x_top = gs.getX() - 1;
   double y_top = gs.getY() - 1;
