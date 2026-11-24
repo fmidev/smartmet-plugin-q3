@@ -1520,6 +1520,11 @@ int Contour::drawcontours(lua_State *L) {
         luaL_error(L, "arg %d: numeric contour index expected, got %s",
                    contour_idx, lua_typename(L, lua_type(L, -2)));
 
+      // The index is used as 1-based (label value nc-1): 0, 0.5 and negative
+      // numbers are not contour indexes
+      if (!(lua_tonumber(L, -2) >= 1))
+        luaL_error(L, "arg %d: contour index must be at least 1", contour_idx);
+
       nc = (unsigned int)lua_tonumber(L, -2);
 
       if (lua_type(L, -1) != LUA_TTABLE)
