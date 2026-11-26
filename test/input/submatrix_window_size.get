@@ -1,0 +1,1 @@
+GET /q3?code=local%20function%20f%28w%29%20for%20p%2Csm%20in%20points%28matrix%28xy%282%2C2%29%2C1%29%2C%7Bwindow%3Dw%7D%29%20do%20return%20max%28sm%29%20end%20end%20return%20f%28xy%281%2C1%29%29%2C%20f%28xy%280%2C0%29%29%2C%20pcall%28f%2C%20xy%2820000%2C20000%29%29 HTTP/1.0

@@ -409,6 +409,14 @@ int new_SubMatrix(lua_State *L) {
   Matrix &m = Matrix::instance_notnull(L, 1);
   MatrixPos &a = MatrixPos::instance_notnull(L, 2);
 
+  // The window is (-a..a): the functions that go through it (and copies of it) take time and
+  // memory by its size, not by the size of 'm'.
+  //
+  if (a.getX() < 0 || a.getY() < 0)
+    luaL_error(L, "Invalid window size %d x %d", (int)a.getX(), (int)a.getY());
+  Limits::check_grid_size(L, 2 * static_cast<int64_t>(a.getX()) + 1,
+                          2 * static_cast<int64_t>(a.getY()) + 1);
+
   new (L) SubMatrix(m, a);
   LuaNew_base::keep_alive(L, -1, 1); // keep 'm' alive throughout our lifespan
 
