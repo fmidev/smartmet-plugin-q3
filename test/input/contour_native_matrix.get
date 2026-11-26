@@ -1,0 +1,1 @@
+GET /q3?code=local%20r%3DHIR.T.grid.raw%20local%20g%3Dr%7Bgridsize%3Dtrue%2Cprojection%3Dtrue%7D%20local%20t%3Dg.RH%20return%20tostring%28t.size%29%2C%20select%28%22%23%22%2Ccontour%28t%2C50%2C80%2C0%2C2%2Ct%2B0%29%29%2C%20pcall%28function%28%29%20return%20select%28%22%23%22%2Ccontour%28t%2C50%2C80%2C0%2C2%2Ct%29%29%20end%29&validtime=201303180600 HTTP/1.0

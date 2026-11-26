@@ -313,7 +313,12 @@ int Contour::contour(lua_State *L) {
   if (mys) {
     // Use and return the smoothened matrix
     //
-    mm = (MemMatrix *)mys;
+    // A matrix which reads the data directly has no memory block to contour (or to smoothen)
+    //
+    mm = dynamic_cast<MemMatrix *>(mys);
+    if (!mm) {
+      luaL_error(L, "arg 6: a matrix held in memory expected");
+    }
     tos--;
   } else
     // Push and use the source matrix, data will be smoothened if requested
