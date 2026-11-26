@@ -33,9 +33,9 @@ public:
   static LuaNew_ID ID; // the unique key
   static void setup(lua_State *L);
   static const char *name() { return "Grid"; }
-  static const char *env_mode() {
-    return "v";
-  } // instance environment table, weak values
+  // Instance environment table. It must be a regular (strong) table: it keeps the Raw alive.
+  // The matrix cache is a weak-valued table within it (see Grid.cpp).
+  static const char *env_mode() { return ""; }
   static const LuaNew_ID &id() { return ID; }
   using CAST_T = Grid;
 

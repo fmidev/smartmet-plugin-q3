@@ -82,6 +82,35 @@ void GridBind::setup(lua_State *L) {
  * be used to backtrace to projection and siblings. Note that THIS link
  * cannot be weak.
  */
+/*
+ * Push the matrix cache of the grid at 'grid_idx': a table with weak values, kept in the
+ * environment table of the grid. The environment table itself must not be weak, since it
+ * also holds the references made by 'keep_alive()' (the Raw of the grid).
+ */
+static void push_matrix_cache(lua_State *L, int grid_idx) {
+  static const char cache_key = 0;
+
+  L_GROW(5);
+  lua_getfenv(L, grid_idx);
+  lua_pushlightuserdata(L, (void *)&cache_key);
+  lua_rawget(L, -2);
+
+  if (lua_isnil(L, -1)) {
+    lua_pop(L, 1);
+    lua_newtable(L); // the cache
+    lua_newtable(L); // its metatable
+    lua_pushliteral(L, "__mode");
+    lua_pushliteral(L, "v");
+    lua_rawset(L, -3);
+    lua_setmetatable(L, -2);
+
+    lua_pushlightuserdata(L, (void *)&cache_key);
+    lua_pushvalue(L, -2);
+    lua_rawset(L, -4);
+  }
+  lua_remove(L, -2); // the environment table
+}
+
 int GridBind::__index(lua_State *L) {
 
   const unsigned my_index = 1;
@@ -111,12 +140,12 @@ int GridBind::__index(lua_State *L) {
 
   // Check if the matrix is (still) cached
   //
-  lua_getfenv(L, 1);
+  push_matrix_cache(L, 1);
   lua_pushvalue(L, 2); // 2nd ref of the string
   lua_gettable(L, -2);
   //
-  // [-1]: environment[ param_name ] (Matrix, VectorMatrix); or nil
-  // [-2]: environment table
+  // [-1]: cache[ param_name ] (Matrix, VectorMatrix); or nil
+  // [-2]: cache table
 
   if (lua_isnil(L, -1)) {
     lua_pop(L, 1);
@@ -133,7 +162,7 @@ int GridBind::__index(lua_State *L) {
     lua_pushvalue(L, 2);  // 2nd ref of the string (key)
     lua_pushvalue(L, -2); // 2nd ref of the matrix
 
-    L_ASSERT(lua_istable(L, -4)); // the environment table
+    L_ASSERT(lua_istable(L, -4)); // the cache table
     lua_settable(L, -4);
 
     // Regardless the type of pushed matrix (MemMatrix or proxy) the grid needs
@@ -147,7 +176,7 @@ int GridBind::__index(lua_State *L) {
   }
 
   // [-1]: Matrix|VectorMatrix (either from cache or freshly pushed)
-  // [-2]: environment table (will be automatically popped)
+  // [-2]: cache table (will be automatically popped)
 
   return 1;
 }

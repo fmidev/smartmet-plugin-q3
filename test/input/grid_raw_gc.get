@@ -1,0 +1,1 @@
+GET /q3?code=local%20t%3DHIR.T%20collectgarbage%28%29%20collectgarbage%28%29%20local%20u%3Dt.grid.T%20return%20string.match%28t.grid.raw.source%2C%20%22%5B%5E%2F%5D%2A%24%22%29%2C%20t%3D%3Du%2C%20t.grid.P.size&validtime=201303180600 HTTP/1.0
