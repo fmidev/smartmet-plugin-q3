@@ -456,12 +456,14 @@ int LONLAT(lua_State *L) {
   const MatrixPos &gs = MatrixPos::instance_notnull(L, 2);
   Limits::check_grid_size(L, gs);
 
+  Projection pr(proj);
+  if (!pr)
+    luaL_error(L, "No projection"); // e.g. a matrix made with matrix() has the projection ""
+
   L_GROW(3);
 
   MemMatrix &m_lat = *new (L) MemMatrix(gs, NA_Param::UNIT_LAT, proj);
   MemMatrix &m_lon = *new (L) MemMatrix(gs, NA_Param::UNIT_LON, proj);
-
-  Projection pr(proj);
 
   double x_top = gs.getX() - 1;
   double y_top = gs.getY() - 1;
