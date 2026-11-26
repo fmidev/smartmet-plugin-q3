@@ -1,0 +1,1 @@
+GET /q3?code=return%20vector_polar%281%2C45%29.deg%2C%20vector_polar%281%2C359.99999%29.deg%2C%20vector_polar%281%2C-0.000001%29.deg%2C%20vector_polar%28-1%2C90%29.deg HTTP/1.0

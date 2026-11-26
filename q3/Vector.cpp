@@ -294,15 +294,14 @@ Vector::Vector(double x_or_abs, double y_or_deg, bool polar_) noexcept
     //
     rad = fmod(rad, 2.0 * M_PI); // place in range
 
-    // Convert back to float *before* doing the final adjustment. Otherwise we
-    // get sometimes '2.0*pi' values because of double/float conversion issues
-    // (when value is very slightly negative).
-    //
-    v2 = (float)rad; // converts very slightly negative double to 0.0 as float
-
-    if (v2 < 0.0F) {
-      v2 += 2.0 * M_PI; // now within [0, 2pi) range
+    if (rad < 0.0) {
+      rad += 2.0 * M_PI;
     }
+    // A very slightly negative angle can round up to exactly 2pi
+    if (rad >= 2.0 * M_PI) {
+      rad = 0.0;
+    }
+    v2 = rad; // now within [0, 2pi) range
   }
 
   INVARIANT();
