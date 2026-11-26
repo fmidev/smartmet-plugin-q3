@@ -107,7 +107,7 @@ local function LTF_mt( str )
 end
 
 type= {
-  userdate= LTF_mt "userdata",
+  userdata= LTF_mt "userdata",
   table= LTF_mt "table",
 
   __call= function(_,...) return new_type(...) end,     -- system function

@@ -1,0 +1,1 @@
+GET /q3?code=return%20type.userdata%28jday%28%2220100101%22%29%29%2C%20type.userdata%281%29%2C%20type.userdata%28jday%28%2220100101%22%29%2C%22JDay%22%29 HTTP/1.0
