@@ -285,6 +285,10 @@ void LuaWrapper::my_hook(lua_State *L, lua_Debug *ar) {
   lua_pop(L, 1);
 
   if (run_until > 0 && now_ms() >= run_until) {
+    // The script can catch the error with 'pcall()' and go on. From now on raise it at
+    // every instruction, so that no Lua code gets to run and the script unwinds to the top.
+    //
+    lua_sethook(L, my_hook, LUA_MASKCOUNT, 1);
     luaL_error(L, "Script took too long to execute");
   }
 

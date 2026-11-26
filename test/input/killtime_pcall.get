@@ -1,0 +1,1 @@
+GET /q3?code=return%20xpcall%28function%28%29%20while%20true%20do%20pcall%28function%28%29%20while%20true%20do%20end%20end%29%20end%20end%2C%20tonumber%29 HTTP/1.0
