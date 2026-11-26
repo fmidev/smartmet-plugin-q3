@@ -2212,8 +2212,11 @@ SQD_Data::push_NativeCross(lua_State *L, const std::vector<JDay> &vtVec,
     const Projection &native_proj = getProjection();
     NA_Param::Unit unit = SQD_Tools::unit_by_id(e);
 
-    MemMatrix *m = L ? new (L) MemMatrix(native_gs, unit, native_proj)
-                     : ::new MemMatrix(native_gs, unit, native_proj);
+    // Missing by default: newbase returns an empty matrix when the data has neither pressure
+    // nor height information, and 'matrix_fill()' sets only the cells it gets.
+    //
+    MemMatrix *m = L ? new (L) MemMatrix(native_gs, NAN, unit, native_proj)
+                     : ::new MemMatrix(native_gs, NAN, unit, native_proj);
 
     matrix_fill(*m, nm);
 
