@@ -512,7 +512,8 @@ double LatLon::spherical_great_circle_distance_km(const LatLon &o) const {
   double lon_rad = DEG2RAD(lon);
   double o_lon_rad = DEG2RAD(o.lon);
 
-  return acos(sin(lat_rad) * sin(o_lat_rad) +
-              cos(lat_rad) * cos(o_lat_rad) * cos(o_lon_rad - lon_rad)) *
-         R_km;
+  // Rounding can take the cosine just outside -1..1 (identical or antipodal points): acos gives NaN
+  double c = sin(lat_rad) * sin(o_lat_rad) +
+             cos(lat_rad) * cos(o_lat_rad) * cos(o_lon_rad - lon_rad);
+  return acos(std::max(-1.0, std::min(1.0, c))) * R_km;
 }

@@ -1,0 +1,1 @@
+GET /q3?code=return%20distance_km%28latlon%288%2C0%29%2C%20latlon%288%2C0%29%29%2C%20distance_km%28latlon%2812%2C0%29%2C%20latlon%2812%2C0%29%29%2C%20distance_km%28latlon%2882%2C30%29%2C%20latlon%2882%2C30%29%29%2C%20distance_km%28latlon%2860%2C24%29%2C%20latlon%2860%2C24%29%29 HTTP/1.0
