@@ -345,8 +345,22 @@ JDay::jd_T JDay::fromstring(const char *s) {
     return value;
   };
 
-  return calc(field(0, 4), field(4, 2), field(6, 2), field(8, 2), field(10, 2),
-              field(12, 2));
+  const int yyyy = field(0, 4);
+  const int mm = field(4, 2);
+  const int dd = field(6, 2);
+  const int hh = field(8, 2);
+  const int mi = field(10, 2);
+  const int ss = field(12, 2);
+
+  // Out-of-range fields are bad syntax too, calc() would normalise them
+  // (20100230 would become March 2)
+  static const int mdays[12] = {31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+  const bool leap = (yyyy % 4 == 0 && yyyy % 100 != 0) || yyyy % 400 == 0;
+  if (mm < 1 || mm > 12 || dd < 1 || dd > mdays[mm - 1] ||
+      (mm == 2 && dd == 29 && !leap) || hh > 23 || mi > 59 || ss > 59)
+    return INVALID_VALUE;
+
+  return calc(yyyy, mm, dd, hh, mi, ss);
 }
 
 /*
