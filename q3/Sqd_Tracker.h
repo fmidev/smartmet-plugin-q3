@@ -27,7 +27,7 @@ public:
     init();
   }
 
-  ~Sqd_Tracker() override = default;
+  ~Sqd_Tracker() override { stop(); }
   /*virtual*/ std::string id_str() const override { return fn_abs_mask; }
 
 private:

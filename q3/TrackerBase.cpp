@@ -51,7 +51,7 @@ void TrackerBase::init() {
  * Note: Server never gets here, so this is rather theoretical (and not tested).
  */
 TrackerBase::~TrackerBase() {
-  PTHREAD_CALL(pthread_cancel, thread_h);
+  stop();
   data_m.Destroy();
 
   /*
@@ -69,6 +69,31 @@ TrackerBase::~TrackerBase() {
 }
 
 /*
+ * Stop the polling thread and wait for it to exit. Derived destructors call
+ * this first, since 'update()' uses their members.
+ *
+ * The thread can be cancelled only while it sleeps between the update rounds:
+ * a cancellation inside 'update()' would unwind through library code which
+ * catches all exceptions without rethrowing them, and abort the process.
+ */
+void TrackerBase::stop() {
+  if (!thread_h)
+    return;
+  PTHREAD_CALL(pthread_cancel, thread_h);
+  PTHREAD_CALL(pthread_join, thread_h, nullptr);
+  thread_h = 0;
+}
+
+namespace {
+// Act on a pending cancellation request, if any
+void cancellation_point() {
+  pthread_setcancelstate(PTHREAD_CANCEL_ENABLE, nullptr);
+  pthread_testcancel();
+  pthread_setcancelstate(PTHREAD_CANCEL_DISABLE, nullptr);
+}
+} // namespace
+
+/*
  * Polling thread.
  *
  * Find out periodically whether new data is available, and update
@@ -83,6 +108,7 @@ TrackerBase::~TrackerBase() {
  */
 void *TrackerBase::polling_thread(void *me_v) {
   Fmi::set_thread_name("q3-poll");
+  pthread_setcancelstate(PTHREAD_CANCEL_DISABLE, nullptr); // see 'stop()'
   auto *my = (TrackerBase *)me_v;
 
   // Simple map to avoid handling the same filename twice
@@ -99,6 +125,8 @@ void *TrackerBase::polling_thread(void *me_v) {
   // Background loop
   //
   while (true) {
+    cancellation_point();
+
     // Calls to 'update' are NOT locked; allows refresh to cause minimal
     // disturbance to server fetches.
     //
@@ -124,7 +152,9 @@ void *TrackerBase::polling_thread(void *me_v) {
 
     LOG_OK("Going to sleep (%.3lf secs spent updating data)",
            (ms1 - ms0) / 1000.0);
+    pthread_setcancelstate(PTHREAD_CANCEL_ENABLE, nullptr);
     Sleep_ms(refresh_secs * 1000);
+    pthread_setcancelstate(PTHREAD_CANCEL_DISABLE, nullptr);
     uint64_t ms2 = now_ms(); (void)ms2;
     LOG_OK("Waking up (slept %.3lf secs)", (ms2 - ms1) / 1000.0);
 

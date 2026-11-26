@@ -50,6 +50,7 @@ protected:
               std::string trackName_);
 
   void init(); // to be called by derived constructors, once they're all done
+  void stop(); // to be called by derived destructors, before their members go
 
   virtual bool update(std::set<std::string> &seen_already) noexcept = 0;
 
