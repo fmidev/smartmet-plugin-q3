@@ -1085,13 +1085,8 @@ cairo_t *get_drawcontours_target(lua_State *L, MatrixPos *&gs) {
       (lua_type(L, contour_idx) == LUA_TTABLE)) {
     Context *cx = Context::instance(L, cr_idx);
 
-    // 09-Feb-2012 PKi: Context::instance() fails if not statically linked
-    // with newcairo;
-    //                  just casting ...
-    if (!cx) {
-      void *ud = lua_touserdata(L, cr_idx);
-      cx = ((Context *)(ud ? ud : nullptr));
-    }
+    // Note: Another userdata must not be cast to a context here. The 'proto' check of the
+    //       caller is not enough: scripts can replace the checks of the 'proto' table.
 
     cr = (cx ? ((cairo_t *)*cx) : nullptr);
 
