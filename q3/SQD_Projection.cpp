@@ -83,8 +83,9 @@ SQD_Projection::SQD_Projection(const NFmiArea *area_)
 
   NFmiPoint p = grid.LatLonToGrid(ll.getLon(), ll.getLat()); // yes, lon first
 
-  dx = p.X() / X_SIZE;
-  dy = p.Y() / Y_SIZE;
+  // Grid indexes run from 0 to SIZE-1
+  dx = p.X() / (X_SIZE - 1);
+  dy = p.Y() / (Y_SIZE - 1);
   return true;
 }
 
@@ -104,7 +105,7 @@ SQD_Projection::SQD_Projection(const NFmiArea *area_)
 
   NFmiGrid grid(ap.get(), X_SIZE, Y_SIZE);
 
-  NFmiLocation loc(grid.GridToLatLon(dx * X_SIZE, dy * Y_SIZE));
+  NFmiLocation loc(grid.GridToLatLon(dx * (X_SIZE - 1), dy * (Y_SIZE - 1)));
 
   return LatLon(loc.GetLatitude(), loc.GetLongitude());
 }

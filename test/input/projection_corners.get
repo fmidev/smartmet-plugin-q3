@@ -1,0 +1,1 @@
+GET /q3?code=local%20P%3D%22latlon%3A10%2C60%2C30%2C70%22%20local%20a%3Dlatlon%28P%2Cxy%2811%2C11%29%2Cxy%2810%2C10%29%29%20local%20b%3Dlatlon%28P%2Cxy%2811%2C11%29%2Cxy%280%2C0%29%29%20local%20c%3Dlatlon%28P%2Cxy%2811%2C11%29%2Cxy%285%2C5%29%29%20return%20a.lon%2Ca.lat%2Cb.lon%2Cb.lat%2Cc.lon%2Cc.lat HTTP/1.0
