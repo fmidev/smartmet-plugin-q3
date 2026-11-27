@@ -607,7 +607,7 @@ enum class ArgResult
 int track_error(lua_State *L, const string &err)
 {
 #ifdef CONFIG_TRACK_ERRORS_ENABLED
-  luaL_error(L, err.c_str());
+  luaL_error(L, "%s", err.c_str());
   return 0;  // not reached
 #else
   return L_nilerr(err.c_str());

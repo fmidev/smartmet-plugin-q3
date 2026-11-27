@@ -1622,7 +1622,7 @@ int MatrixBind::newindex( lua_State *L ) {
         m.set_value( *pos, v );
     }
     catch( const E_ANY &e ) {
-        luaL_error( L, e.what_nosource() );    // outside or read-only
+        luaL_error( L, "%s", e.what_nosource() );    // outside or read-only
     }
 
     return 0;   // nothing pushed

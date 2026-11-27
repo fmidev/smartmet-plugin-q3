@@ -442,7 +442,7 @@ int push_raw_point_info(lua_State *L, const NA_Data *qd, const char *s) {
     try {
       qd->getDataIds(vec, (proj != Projection::NONE) ? &proj : nullptr);
     } catch (const std::exception &e) {
-      luaL_error(L, e.what());
+      luaL_error(L, "%s", e.what());
     }
 
     unsigned i = 1;
@@ -467,7 +467,7 @@ int push_raw_point_info(lua_State *L, const NA_Data *qd, const char *s) {
     try {
       qd->getDataNames(vec, (proj != Projection::NONE) ? &proj : nullptr);
     } catch (const std::exception &e) {
-      luaL_error(L, e.what());
+      luaL_error(L, "%s", e.what());
     }
 
     unsigned i = 1;
@@ -565,7 +565,7 @@ int RawBind::__index(lua_State *L) {
 
   if (!Grid::instance(L, sPos)) {
     const char *p = ((sPos == -2) ? lua_tostring(L, -1) : nullptr);
-    luaL_error(L, p ? p : "RawBind::__call() failed");
+    luaL_error(L, "%s", p ? p : "RawBind::__call() failed");
   } else if (sPos == -2) // Grid to top of stack
     lua_pop(L, 1);
 

@@ -416,7 +416,7 @@ int VectorMatrixBind::newindex(lua_State *L) {
     (*m2.m1).set_value(*pos, polar ? v->getAbs() : v->getX());
     (*m2.m2).set_value(*pos, polar ? v->getDeg() : v->getY());
   } catch (const runtime_error &e) {
-    luaL_error(L, e.what());
+    luaL_error(L, "%s", e.what());
   }
 
   return 0; // nothing pushed
