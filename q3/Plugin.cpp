@@ -191,19 +191,19 @@ Plugin::Plugin(SmartMet::Spine::Reactor *server, const char *cfg_file)
 
   // Queries will start coming in after this.
   //
-  server->addContentHandler(this, "/q3",
+  server->addContentHandler(this, SmartMet::Spine::Reactor::HandlerOptions("/q3"),
                             boost::bind(&::native_handler, _1, _2, _3));
 
   // Note: In order to serve also the 'http://.../q3/' URL (without any params)
   //      we need this.
   //
-  server->addContentHandler(this, "/q3/",
+  server->addContentHandler(this, SmartMet::Spine::Reactor::HandlerOptions("/q3/"),
                             boost::bind(&::native_handler, _1, _2, _3));
 
 // Do we provide an OGC compatibility front-end?
 //
 #ifdef ENABLE_OGC_WMS
-  server->addContentHandler(this, "/q3_wms",
+  server->addContentHandler(this, SmartMet::Spine::Reactor::HandlerOptions("/q3_wms"),
                             boost::bind(&::wms_handler, _1, _2, _3));
 #endif
 

@@ -4,6 +4,7 @@
 * General server interface to Q3 (abstract base for certain implementations)
 */
 #include "Server.hpp"
+#include <macgyver/Cancellation.h>
 #include <macgyver/StringConversion.h>
 #include "Q3Engine.h"
 #include "Track.h"
@@ -707,6 +708,12 @@ int Q3Server::query(const map<string, string> &key_val,
 
   if (st != 0)
   {
+    // The hook stops a script with a Lua error once the request is cancelled.
+    // Report the request as cancelled instead of as an error of the script.
+    // The Lua state is closed by the destructor of 'L'.
+    //
+    Fmi::check_cancelled();
+
     err = lua_tostring(L, -1);
   }
   else
