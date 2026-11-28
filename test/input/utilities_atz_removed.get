@@ -1,0 +1,2 @@
+GET /q3?code=return%20type%28rawget%28_G%2C%20%22ATZ%22%29%29%2C%20type%28MAXZ%29 HTTP/1.0
+
