@@ -76,7 +76,7 @@ All C++ objects depend on the `.lch` files, so Lua changes trigger a full C++ re
 - `contour.lua` — contour line generation
 - `cross.lua` — time series and cross-section extraction
 - `newcairo.lua` — Cairo graphics bindings for PNG rendering
-- `config.lua`, `proto.lua`, `type.lua`, `assert.lua`, `json.lua` — supporting modules
+- `config.lua`, `proto.lua`, `type.lua`, `assert.lua`, `json.lua` — supporting modules. Scripts see `proto` read-only; Lua code adds types with `proto.register(name, func)` (no replacing), C++ with `proto_init(L).set(name, func)`
 
 ### Dependencies
 

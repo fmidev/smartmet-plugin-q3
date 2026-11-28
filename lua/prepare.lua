@@ -131,14 +131,14 @@ assert( proto )
 --
 -- Time can be "YYYYMMDDHHMM[SS]" (either string or number)
 --
-function proto.time_str(v) 
+proto.register( "time_str", function(v)
     return _parse_jday(v) ~= nil    -- use C++ side to do actual check
-end
+end )
 
 --
 -- Time as seconds since epoch (usually 1970 Jan 1st UTC)
 --
-proto.epoch_uint= proto.uint
+proto.register( "epoch_uint", proto.uint )
 
 -- 
 -- Only selected parts of 'os.*' are left through

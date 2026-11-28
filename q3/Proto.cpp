@@ -51,29 +51,29 @@ void push_proto(lua_State *L) {
  */
 ProtoProxy proto_init(lua_State *L) {
 
-  lua_pushliteral(L, "proto");
-  lua_gettable(L, LUA_GLOBALSINDEX);
+  // Already initialized?
+  //
+  lua_pushlightuserdata(L, PROTO_REGISTRY_KEY);
+  lua_gettable(L, LUA_REGISTRYINDEX);
+  bool initialized = lua_istable(L, -1);
+  lua_pop(L, 1);
+  if (initialized)
+    return ProtoProxy(L);
 
-  if (lua_isnil(L, -1)) {
-    lua_pop(L, 1);
+  // Run the precompiled block. It returns the type table and sets a read-only
+  // proxy of it as the global 'proto' (scripts must not replace the checks
+  // that the C++ side relies on).
+  //
+  int st = luaL_loadbuffer(L, (char *)proto_chunk, sizeof(proto_chunk),
+                           nullptr /*from precompiled*/);
+  if (st) {
+    luaL_error(L,
+               lua_tostring(
+                   L, -1)); // can only be LUA_ERRMEM (script is precompiled)
+  }
+  lua_call(L, 0 /*args*/, 1 /*results*/);
 
-    // Initialize the precompiled block to 'proto' global and C++ binding.
-    //
-    int st = luaL_loadbuffer(L, (char *)proto_chunk, sizeof(proto_chunk),
-                             nullptr /*from precompiled*/);
-    if (st) {
-      luaL_error(L,
-                 lua_tostring(
-                     L, -1)); // can only be LUA_ERRMEM (script is precompiled)
-    }
-    lua_call(L, 0 /*args*/, 0 /*results*/); // sets a global 'proto'
-
-    lua_pushliteral(L, "proto");
-    lua_gettable(L, LUA_GLOBALSINDEX);
-
-    assert(lua_istable(L, -1));
-
-  } else if (!lua_istable(L, -1)) {
+  if (!lua_istable(L, -1)) {
     luaL_error(L, "Unexpected 'proto': %s", lua_typename(L, lua_type(L, -1)));
   }
 

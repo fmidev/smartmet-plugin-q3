@@ -10,6 +10,7 @@
 #include "Track.h"
 #include "Versions.h"
 #include "LogTools.h"
+#include "Proto.h"
 #include "Session.h"
 #include "SyslogLogger.h"
 #include "ZmqLogger.h"
@@ -648,15 +649,7 @@ int Q3Server::query(const map<string, string> &key_val,
     //
     TrackProxy::create_mt(L);
 
-    lua_getglobal(L, "proto");
-    {
-      L_ASSERT(lua_istable(L, -1));
-
-      lua_pushstring(L, TrackProxy::name());
-      lua_pushcfunction(L, TrackProxy::is);
-      lua_settable(L, -3);
-    }
-    lua_pop(L, 1);
+    proto_init(L).set(TrackProxy::name(), TrackProxy::is);
 
     // Set producer proxies ('HIR' etc.)
     //

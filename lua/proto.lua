@@ -51,6 +51,10 @@ local table_concat= assert(table.concat)
 --
 local io_stderr=    rawget(_G,"io") and io.stderr   -- 'io' not available in sandboxed use (i.e. server)
 local LOG=          rawget(_G,"LOG")                -- available in 'q3' server
+local _G=           _G
+local package=      package
+local setfenv=      setfenv
+local getmetatable= getmetatable
 
 module "proto"
 
@@ -543,6 +547,75 @@ do
 end
 
 
-                                   
-                                   
-                                   
+--
+-- SECURITY: the type table is read-only for scripts
+--
+-- The C++ bindings trust the 'proto.*' checks (i.e. that a 'CairoContext' really is
+-- one), so a script must not be able to replace them. The C++ side keeps this
+-- table ('m') in the registry and adds its types there directly. Scripts get a
+-- read-only proxy as the global 'proto' and as 'require "proto"', and
+-- 'getfenv' does not hand out the table either (the functions above have it
+-- as their environment). New types are added with:
+--
+--      proto.register( name_str, func )    -- 'func(v)' returns true for a match
+--
+-- which refuses to replace an existing type.
+--
+local proxy= {}
+
+local function register( name, f )
+    if type(name)~="string" or type(f)~="function" then
+        error( "proto.register( name_str, func ) expected", 2 )
+    end
+    if m[name]~=nil then
+        error( "Type '"..name.."' already exists", 2 )
+    end
+    m[name]= f
+end
+
+setmetatable( proxy, {
+    __index= function( _, k )
+                if k=="register" then
+                    return register
+                elseif k=="_M" then
+                    return proxy
+                end
+                return m[k]
+             end,
+    __newindex= function( _, k )
+                error( "proto is read-only (use proto.register for new types): "..tostring(k), 2 )
+             end,
+    __call= mt_call,    -- directly, so that the error levels stay the same
+    __metatable= false
+} )
+
+_G.proto= proxy
+if package and package.loaded then
+    package.loaded.proto= proxy
+end
+
+local getfenv_orig= getfenv
+_G.getfenv= function( f )
+    if f==nil then
+        f= 1
+    end
+    if type(f)=="number" and f>0 then
+        f= f+1      -- skip this function
+    end
+    local e= getfenv_orig(f)
+    return (e==m) and proxy or e
+end
+
+local setfenv_orig= setfenv
+_G.setfenv= function( f, t )
+    local level= f
+    if type(level)=="number" and level>0 then
+        level= level+1
+    end
+    if getfenv_orig(level)==m then
+        error( "Cannot change the environment of 'proto'", 2 )
+    end
+    return setfenv_orig( level, t )
+end
+
+return m
