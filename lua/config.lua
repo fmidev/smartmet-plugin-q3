@@ -200,8 +200,10 @@ local scope  -- last track name (s.a. 'HIR' in 'HIR={'; nil for none)
 local LabelizerCfg= {
     limitalongline= 500.0, limitdirect= 40.0,
     allowoverlappinglabels= false, allowoverlappinglines= false,
-    dampencornerslimitdeg= 8.0, dampencorners= 0.8,
-    boosthorizontallimitdeg= 3.0, boosthorizontal= 1.5,
+    -- The degrees were converted wrongly until 2026: 17.55 and 90 give the label
+    -- placement that the earlier 8.0 and 3.0 gave
+    dampencornerslimitdeg= 17.55, dampencorners= 0.8,
+    boosthorizontallimitdeg= 90.0, boosthorizontal= 1.5,
     curveoptimizationfactor= 10,
     decimals= 1
 }

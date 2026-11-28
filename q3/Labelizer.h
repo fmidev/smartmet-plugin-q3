@@ -124,12 +124,14 @@ public:
     bool allow_overlapping_labels = false; // can labels overlap each other (faster)
     bool allow_overlapping_lines = false; // can labels overlap other iso lines (faster)
 
+    // The degrees were converted wrongly until 2026: 17.55 and 90 give the label
+    // placement that the earlier defaults 8 and 3 gave
     double
-        dampen_corners_limit_deg = 8.0; // corners bigger than this will get dampened
+        dampen_corners_limit_deg = 17.55; // corners bigger than this will get dampened
     double dampen_corners = 0.8;        // damping factor (<1.0) for such corners
 
-    double boost_horizontal_limit_deg = 3.0; // lines less than this are taken as
-                                       // horizontal
+    double boost_horizontal_limit_deg = 90.0; // lines less than this are taken as
+                                       // horizontal (90: every line)
     double boost_horizontal = 1.5; // boost factor (>1.0) for such (horizontal) points
 
     // 0 = not used (all one chunk; slooooow)

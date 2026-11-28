@@ -457,9 +457,9 @@ void Labelizer::Chain::done(const Config &config) {
   assert(total_points > 0);
 
   const double DAMPEN_CORNERS_LIMIT_COS =
-      cos(config.dampen_corners_limit_deg * (180.0 / M_PI));
+      cos(config.dampen_corners_limit_deg * (M_PI / 180.0));
   const double BOOST_HORIZONTAL_LIMIT_COS =
-      cos(config.boost_horizontal_limit_deg * (180.0 / M_PI));
+      cos(config.boost_horizontal_limit_deg * (M_PI / 180.0));
 
   double bb_w = bb.width();
   double bb_h = bb.height();
