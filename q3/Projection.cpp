@@ -9,7 +9,6 @@
 #include "SQD_Projection.h"
 #endif
 
-#include "Proj4_Projection.h"
 #include "LogTools.h"
 #include "MatrixPos.h"
 
@@ -41,25 +40,11 @@ Projection::Projection(const char *proj_)
     goto CHECK_INVARIANT;
   } catch (const exception &e) {
     reason = e.what();
-
-    // go on trying with Proj4
   }
 #endif
 
-  // Proj4 projections
-  //
-  try {
-    proj = new Proj4_Projection(
-        proj_); // throws 'E_USAGE' if string not recognized
-    goto CHECK_INVARIANT;
-  } catch (const E_USAGE &e) {
-    // We can choose here to keep the Newbase error (already in 'reason') or
-    // overwrite with ours.
-    //
-    reason = e.what();
-  } catch (const std::exception &e) {
-    reason = e.what();
-  }
+  // A bare PROJ string such as "EPSG:3067" has no grid area, so it cannot be
+  // used: it used to give garbage coordinates.
 
   throw E_LOG_USAGE("Bad projection: %s (%s)", proj_, reason.c_str());
 

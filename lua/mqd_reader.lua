@@ -24,7 +24,7 @@ origintime= yyyymmddhhmmss
 times= { yyyymmddhhmmss [, ...] }
 levels= { str [, ...] }                 -- ground | NNN | hPa:XXX
 params= { name_str [unit_str][, ...] }  -- name | "name with spaces" | "name with ,"
-projection= str                         -- Newbase and/or Proj4 projection strings
+projection= str                         -- Newbase projection strings (a bare PROJ string has no area and is an error)
 ]]
 
 -- Times are stored as UTC.

@@ -464,7 +464,12 @@ int LONLAT(lua_State *L) {
   const MatrixPos &gs = MatrixPos::instance_notnull(L, 2);
   Limits::check_grid_size(L, gs);
 
-  Projection pr(proj);
+  Projection pr;
+  try {
+    pr = Projection(proj); // throws 'E_USAGE' if bad projection string
+  } catch (const E_USAGE &e) {
+    luaL_error(L, "%s", e.what());
+  }
   if (!pr)
     luaL_error(L, "No projection"); // e.g. a matrix made with matrix() has the projection ""
 
@@ -510,7 +515,12 @@ int latlon(lua_State *L) {
     double dx = ((double)pos.getX()) / (gs.getX() - 1);
     double dy = ((double)pos.getY()) / (gs.getY() - 1);
 
-    Projection proj(proj_s);
+    Projection proj;
+    try {
+      proj = Projection(proj_s); // throws 'E_USAGE' if bad projection string
+    } catch (const E_USAGE &e) {
+      luaL_error(L, "%s", e.what());
+    }
 
     new (L) LatLon(proj.latlon(dx, dy));
     return 1;
