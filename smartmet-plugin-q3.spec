@@ -2,7 +2,7 @@
 %define SPECNAME smartmet-plugin-%{DIRNAME}
 Summary: SmartMet q3 plugin
 Name: %{SPECNAME}
-Version: 26.11.27
+Version: 26.12.2
 Release: 1%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
@@ -30,29 +30,29 @@ BuildRequires: bzip2-devel >= 1.0.6
 BuildRequires: libpng-devel >= 1.5.13
 BuildRequires: libjpeg-turbo-devel >= 1.2.90
 BuildRequires: cairo-devel
-BuildRequires: smartmet-library-macgyver-devel >= 26.11.26
-BuildRequires: smartmet-library-trax-devel >= 26.10.16
-BuildRequires: smartmet-library-spine-devel >= 26.11.26
+BuildRequires: smartmet-library-macgyver-devel >= 26.12.2
+BuildRequires: smartmet-library-trax-devel >= 26.12.2
+BuildRequires: smartmet-library-spine-devel >= 26.12.2
 Requires: proj97 >= 9.5.1
 Requires: luajit >= 2.1.0
 Requires: bzip2-libs >= 1.0.6
 Requires: libpng >= 1.5.13
 Requires: libjpeg-turbo >= 1.2.90
 Requires: cairo
-Requires: smartmet-library-newbase >= 26.10.17
-Requires: smartmet-library-trax >= 26.10.17
-Requires: smartmet-library-spine >= 26.11.26
+Requires: smartmet-library-newbase >= 26.12.2
+Requires: smartmet-library-trax >= 26.12.2
+Requires: smartmet-library-spine >= 26.12.2
 Requires: smartmet-server >= 26.10.17
 Obsoletes: fmi-q3-lib
 Obsoletes: fmi-q3-config
 Obsoletes: fmi-q3-brainstorm
 
 #TestRequires: smartmet-server >= 26.10.17
-#TestRequires: smartmet-library-spine >= 26.11.26
+#TestRequires: smartmet-library-spine >= 26.12.2
 #TestRequires: smartmet-library-spine-plugin-test >= 26.11.26
-#TestRequires: smartmet-library-trax >= 26.10.17
-#TestRequires: smartmet-library-macgyver >= 26.11.26
-#TestRequires: smartmet-library-newbase >= 26.10.17
+#TestRequires: smartmet-library-trax >= 26.12.2
+#TestRequires: smartmet-library-macgyver >= 26.12.2
+#TestRequires: smartmet-library-newbase >= 26.12.2
 #TestRequires: smartmet-test-data
 #TestRequires: cairo
 #TestRequires: libjpeg-turbo >= 1.2.90
@@ -93,6 +93,26 @@ rm -rf %{buildroot}
 %config(noreplace) %{_sysconfdir}/smartmet/plugins/q3plugin.conf
 
 %changelog
+* Wed Dec 2 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.2-1.fmi
+- Fixed several crashes: a Lua error without a message, an image surface smaller than one
+  pixel, a stack buffer overflow in JDay::toString before the year 0, areamask with an
+  empty projection, drawcontours with a table key below 1, automatic limits or a context
+  of another kind, and rot, lap and GSIZE of a matrix without a projection
+- Error texts are no longer used as Lua format strings
+- Fixed JSONP output, areamask(matrix, ...), cr.set_tolerance, get_font_matrix and
+  set_font_matrix, the argument type names of five cairo context methods, three-digit hex
+  colours and latlon == latlon
+- Fixed calculations: vector subtraction is registered, jday - hours no longer truncates
+  the hours, abs(matrix) for very large and small values, missing values of
+  gauss(...).prob(), rot() at the last column and row, distance_km of identical points and
+  the angle of a polar vector
+- A route cross section with unequal numbers of times and locations and a matrix without a
+  memory block as the 6th argument of contour() are refused; cross sections which newbase
+  leaves empty return missing values
+- Keep-alive references and the contourcollector values lo, hi and ct are no longer
+  written into the globals table
+- Removed the ATZ() utility which never worked
+
 * Fri Nov 27 2026 Andris Pavēnis <andris.pavenis@fmi.fi> 26.11.27-1.fmi
 - Add cancelation check in possibly long operations
 
