@@ -2,7 +2,7 @@
 %define SPECNAME smartmet-plugin-%{DIRNAME}
 Summary: SmartMet q3 plugin
 Name: %{SPECNAME}
-Version: 26.12.2
+Version: 26.12.3
 Release: 1%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
@@ -30,29 +30,29 @@ BuildRequires: bzip2-devel >= 1.0.6
 BuildRequires: libpng-devel >= 1.5.13
 BuildRequires: libjpeg-turbo-devel >= 1.2.90
 BuildRequires: cairo-devel
-BuildRequires: smartmet-library-macgyver-devel >= 26.12.2
-BuildRequires: smartmet-library-trax-devel >= 26.12.2
-BuildRequires: smartmet-library-spine-devel >= 26.12.2
+BuildRequires: smartmet-library-macgyver-devel >= 26.12.3
+BuildRequires: smartmet-library-trax-devel >= 26.12.3
+BuildRequires: smartmet-library-spine-devel >= 26.12.3
 Requires: proj97 >= 9.5.1
 Requires: luajit >= 2.1.0
 Requires: bzip2-libs >= 1.0.6
 Requires: libpng >= 1.5.13
 Requires: libjpeg-turbo >= 1.2.90
 Requires: cairo
-Requires: smartmet-library-newbase >= 26.12.2
-Requires: smartmet-library-trax >= 26.12.2
-Requires: smartmet-library-spine >= 26.12.2
-Requires: smartmet-server >= 26.10.17
+Requires: smartmet-library-newbase >= 26.12.3
+Requires: smartmet-library-trax >= 26.12.3
+Requires: smartmet-library-spine >= 26.12.3
+Requires: smartmet-server >= 26.12.3
 Obsoletes: fmi-q3-lib
 Obsoletes: fmi-q3-config
 Obsoletes: fmi-q3-brainstorm
 
-#TestRequires: smartmet-server >= 26.10.17
-#TestRequires: smartmet-library-spine >= 26.12.2
+#TestRequires: smartmet-server >= 26.12.3
+#TestRequires: smartmet-library-spine >= 26.12.3
 #TestRequires: smartmet-library-spine-plugin-test >= 26.11.26
-#TestRequires: smartmet-library-trax >= 26.12.2
-#TestRequires: smartmet-library-macgyver >= 26.12.2
-#TestRequires: smartmet-library-newbase >= 26.12.2
+#TestRequires: smartmet-library-trax >= 26.12.3
+#TestRequires: smartmet-library-macgyver >= 26.12.3
+#TestRequires: smartmet-library-newbase >= 26.12.3
 #TestRequires: smartmet-test-data
 #TestRequires: cairo
 #TestRequires: libjpeg-turbo >= 1.2.90
@@ -93,6 +93,9 @@ rm -rf %{buildroot}
 %config(noreplace) %{_sysconfdir}/smartmet/plugins/q3plugin.conf
 
 %changelog
+* Thu Dec 3 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.3-1.fmi
+- Repackaged due to the ABI change of the date library in macgyver
+
 * Wed Dec 2 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.2-1.fmi
 - Fixed several crashes: a Lua error without a message, an image surface smaller than one
   pixel, a stack buffer overflow in JDay::toString before the year 0, areamask with an
