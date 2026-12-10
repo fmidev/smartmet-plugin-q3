@@ -180,14 +180,21 @@ MemoryMap::~MemoryMap() {
   INVARIANT();
 
 #ifdef UNIX
+  // A destructor must not throw: constructing the error object logs it
   int tmp = munmap(mmap_ptr, length);
   if (tmp == -1) {
-    throw E_LOG_FATAL("'munmap()' failed: errno=%d", errno);
+    try {
+      E_LOG_FATAL("'munmap()' failed: errno=%d", errno);
+    } catch (...) {
+    }
   }
 #else
   BOOL rc = UnmapViewOfFile(mmap_ptr);
   if (!rc) {
-    throw E_LOG_FATAL0("UnmapViewOfFile()' failed");
+    try {
+      E_LOG_FATAL0("UnmapViewOfFile()' failed");
+    } catch (...) {
+    }
   }
 #endif
 }
