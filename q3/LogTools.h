@@ -232,7 +232,6 @@ public:
 
   // Needed for 'std::exception' derivation (otherwise "looser throw specifier")
   //
-  /*virtual*/ ~E_ANY() noexcept override = default;
 
   // Create the 'what()' message only if needed (= if the catcher asks for it)
   //

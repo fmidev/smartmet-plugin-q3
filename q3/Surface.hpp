@@ -162,7 +162,6 @@ class PdfSurface : public Surface {
 # else
     PdfSurface( double w_points, double h_points );
 # endif
-    ~PdfSurface() override = default;
 
   private:
 # ifndef NDEBUG
@@ -184,7 +183,6 @@ class SvgSurface : public Surface {
 # else
     SvgSurface( double w_points, double h_points, cairo_svg_version_t ver_ );
 # endif
-    ~SvgSurface() override = default;
 
   private:
 # ifndef NDEBUG

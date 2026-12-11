@@ -789,7 +789,6 @@ private:
 
 public:
   explicit MyDrawer(cairo_t *cr_) : Labelizer::Drawer(), cr(cr_) {}
-  ~MyDrawer() override = default;
 
   void label(const Vectors::Point &p, const std::string &label_text,
              const ContourInfo_Line::LabelParams &label_specs,

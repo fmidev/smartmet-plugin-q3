@@ -86,6 +86,10 @@ class LuaNew_base {
 protected:
   LuaNew_base() = default;    // not for direct use, only deriving
   virtual ~LuaNew_base() = 0; // gateway from Lua GC -> C++ destructor of
+  LuaNew_base(const LuaNew_base&) = default;
+  LuaNew_base& operator=(const LuaNew_base&) = default;
+  LuaNew_base(LuaNew_base&&) = default;
+  LuaNew_base& operator=(LuaNew_base&&) = default;
                               // derived class
 
 

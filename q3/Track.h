@@ -99,7 +99,6 @@ class TrackProxy : public LuaNew<TrackProxyBind>
 {
  public:
   TrackProxy(const Q3Engine::Track *t_, std::string a_ = "") : t(t_), a(std::move(a_)) { INVARIANT(); }
-  ~TrackProxy() override = default;
   const Q3Engine::Track *getTrack() const { return t; }
   const std::string &getAlias() const { return a; }
  private:

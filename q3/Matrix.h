@@ -104,8 +104,6 @@ public:
     return *this;
   }
 
-  ~MatrixSize() override = default;
-
   const MatrixPos &getTop() const { return top; }
   const MatrixPos &getBottom() const { return bottom; }
 
@@ -188,7 +186,6 @@ public:
   MatrixIter(const MatrixSize &size_);
   MatrixIter(const MatrixIter &o)
       :  MatrixPos(o), LuaNew<MatrixIterBind>(), size(o.size) {}
-  ~MatrixIter() override = default;
   MatrixIter& operator=(const MatrixIter&) = delete;
 
   static int q3_points_iterator(lua_State *L);
@@ -321,7 +318,6 @@ class NFmiGrid;
 class Matrix : public ApiMatrix, public LuaNew<MatrixBind> {
 public:
   Matrix& operator=(const Matrix&) = delete;
-  /*virtual*/ ~Matrix() override = default;
 
 protected:
   Matrix(const MatrixSize &size_, const NA_Param::Unit &unit_, bool ro)
