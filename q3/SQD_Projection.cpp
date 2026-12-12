@@ -38,20 +38,21 @@ using namespace std;
 /*
  */
 SQD_Projection::SQD_Projection(const char *proj_)
-    :  ap(NFmiAreaFactory::Create(proj_)) {
+    : ap(NFmiAreaFactory::Create(proj_)) {
 
   INVARIANT();
 }
 
 SQD_Projection::SQD_Projection(const NFmiArea *area_)
-    :  ap(area_->Clone()) {
+    : ap(area_->Clone()) {
   INVARIANT();
 }
 
 /*
  */
 /*virtual*/ SQD_Projection::SQD_Projection(const SQD_Projection &o)
-    : ap(o.ap.get()->Clone()) { // using 'NFmiArea::Clone'
+    : Projection_provider()
+    , ap(o.ap.get()->Clone()) { // using 'NFmiArea::Clone'
 
   INVARIANT();
 }
